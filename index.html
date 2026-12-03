@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FF6B9D">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Pet Chat مای پت چت</title>
@@ -160,6 +162,11 @@ const sl=[`<div style="font-size:64px">🐶🌸</div><h2>پروفایل پتت �
 return `<div class="lg">${sl[o]}${dots}<button class="btn" onclick="${o<2?'S.ob++;draw()':"setV('chats')"}">${o<2?'ادامه':'شروع 🐾'}</button>${o<2?`<button class="chip" style="margin-top:10px;border:0;background:none;color:var(--mute)" onclick="setV('chats')">رد کردن</button>`:''}</div>`}
 function dirV(){return S.bk!==null?bookV():S.reg?regV():dirV0()}
 draw();
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
 </script>
 </body>
 </html>

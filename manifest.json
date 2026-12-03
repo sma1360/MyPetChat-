@@ -1,0 +1,15 @@
+{
+  "name": "My Pet Chat",
+  "short_name": "PetChat",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFF5F8",
+  "theme_color": "#FF6B9D",
+  "icons": [
+    {
+      "src": "mypetchat-icon-square.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
