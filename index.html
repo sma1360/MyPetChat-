@@ -168,5 +168,20 @@ draw();
     navigator.serviceWorker.register('sw.js');
   }
 </script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDudSuUVsbGl1jzfuM_bnIlWcymZnT-T2A",
+    authDomain: "mypetchat-2026.firebaseapp.com",
+    projectId: "mypetchat-2026",
+    storageBucket: "mypetchat-2026.firebasestorage.app",
+    messagingSenderId: "935222905662",
+    appId: "1:935222905662:web:d7fd79bce75c9a80bcfa6f"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  console.log("Firebase connected successfully!", app);
+</script>
 </body>
 </html>
