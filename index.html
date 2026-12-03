@@ -240,5 +240,38 @@ draw();
       });
   });
 </script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDudSuUVsbGl1jzfuM_bnIlWcymZnT-T2A",
+    authDomain: "mypetchat-2026.firebaseapp.com",
+    projectId: "mypetchat-2026",
+    storageBucket: "mypetchat-2026.firebasestorage.app",
+    messagingSenderId: "935222905662",
+    appId: "1:935222905662:web:d7fd79bce75c9a80bcfa6f"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  // گوش دادن به کلیک روی هر دکمه‌ای که متنش "ورود" یا "دریافت کد" باشه
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.tagName === 'BUTTON' && 
+        (e.target.innerText.includes('ورود') || e.target.innerText.includes('دریافت کد'))) {
+        
+        e.preventDefault();
+        
+        signInWithEmailAndPassword(auth, "test@mypetchat.com", "123456")
+          .then(() => {
+            alert("✅ ورود موفقیت‌آمیز بود! Firebase متصل شد.");
+          })
+          .catch((error) => {
+            alert("❌ خطا در ورود: " + error.message);
+          });
+    }
+  });
+</script>
 </body>
 </html>
