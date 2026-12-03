@@ -182,6 +182,27 @@ draw();
 
   const app = initializeApp(firebaseConfig);
   console.log("Firebase connected successfully!", app);
+  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+  const auth = getAuth(app);
+
+  window.loginWithFirebase = function(email, password) {
+    signInWithEmailAndPassword(auth, email, password)
+      .then((userCredential) => {
+        alert("ورود موفقیت‌آمیز بود! خوش آمدید.");
+      })
+      .catch((error) => {
+        alert("خطا در ورود: " + error.message);
+      });
+  };
+
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.tagName === 'BUTTON' && 
+        (e.target.innerText.includes('دریافت کد') || e.target.innerText.includes('ورود'))) {
+        const testEmail = "test@mypetchat.com";
+        const testPass = "123456";
+        window.loginWithFirebase(testEmail, testPass);
+    }
+  });
 </script>
 </body>
 </html>
