@@ -204,5 +204,41 @@ draw();
     }
   });
 </script>
+<!-- دکمه تست Firebase -->
+<div style="position: fixed; bottom: 100px; left: 20px; z-index: 9999;">
+  <button id="test-firebase-btn" style="background: #FF6B9D; color: white; padding: 10px 20px; border: none; border-radius: 20px; font-family: inherit; cursor: pointer;">
+    🔥 تست ورود با Firebase
+  </button>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDudSuUVsbGl1jzfuM_bnIlWcymZnT-T2A",
+    authDomain: "mypetchat-2026.firebaseapp.com",
+    projectId: "mypetchat-2026",
+    storageBucket: "mypetchat-2026.firebasestorage.app",
+    messagingSenderId: "935222905662",
+    appId: "1:935222905662:web:d7fd79bce75c9a80bcfa6f"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  document.getElementById('test-firebase-btn').addEventListener('click', function() {
+    const testEmail = "test@mypetchat.com";
+    const testPass = "123456";
+    
+    signInWithEmailAndPassword(auth, testEmail, testPass)
+      .then((userCredential) => {
+        alert("✅ ورود موفقیت‌آمیز بود! Firebase متصل شد.");
+      })
+      .catch((error) => {
+        alert("❌ خطا در ورود: " + error.message);
+      });
+  });
+</script>
 </body>
 </html>
